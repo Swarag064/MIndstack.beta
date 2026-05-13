@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as LandingRouteImport } from './routes/landing'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CalendarRouteImport } from './routes/calendar'
@@ -33,6 +34,11 @@ const ResearchRoute = ResearchRouteImport.update({
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KnowledgeRoute = KnowledgeRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof CalendarRoute
   '/chat': typeof ChatRoute
   '/knowledge': typeof KnowledgeRoute
+  '/landing': typeof LandingRoute
   '/progress': typeof ProgressRoute
   '/research': typeof ResearchRoute
   '/tasks': typeof TasksRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarRoute
   '/chat': typeof ChatRoute
   '/knowledge': typeof KnowledgeRoute
+  '/landing': typeof LandingRoute
   '/progress': typeof ProgressRoute
   '/research': typeof ResearchRoute
   '/tasks': typeof TasksRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/calendar': typeof CalendarRoute
   '/chat': typeof ChatRoute
   '/knowledge': typeof KnowledgeRoute
+  '/landing': typeof LandingRoute
   '/progress': typeof ProgressRoute
   '/research': typeof ResearchRoute
   '/tasks': typeof TasksRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/chat'
     | '/knowledge'
+    | '/landing'
     | '/progress'
     | '/research'
     | '/tasks'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/chat'
     | '/knowledge'
+    | '/landing'
     | '/progress'
     | '/research'
     | '/tasks'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/chat'
     | '/knowledge'
+    | '/landing'
     | '/progress'
     | '/research'
     | '/tasks'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   CalendarRoute: typeof CalendarRoute
   ChatRoute: typeof ChatRoute
   KnowledgeRoute: typeof KnowledgeRoute
+  LandingRoute: typeof LandingRoute
   ProgressRoute: typeof ProgressRoute
   ResearchRoute: typeof ResearchRoute
   TasksRoute: typeof TasksRoute
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       path: '/progress'
       fullPath: '/progress'
       preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/knowledge': {
@@ -251,6 +271,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarRoute: CalendarRoute,
   ChatRoute: ChatRoute,
   KnowledgeRoute: KnowledgeRoute,
+  LandingRoute: LandingRoute,
   ProgressRoute: ProgressRoute,
   ResearchRoute: ResearchRoute,
   TasksRoute: TasksRoute,

@@ -20,6 +20,47 @@ function Home() {
         <p className="text-gray-500 mt-1 uppercase tracking-wider text-xs font-semibold">Home Dashboard — Landing Hub</p>
       </header>
 
+      {/* Featured Module - Smart Notes (from New UI) */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-[#141414] rounded-2xl border border-white/10 p-8">
+        <div className="space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[10px] font-bold uppercase tracking-wider">
+            Featured Module
+          </div>
+          <h2 className="text-4xl font-bold tracking-tight">Smart Notes</h2>
+          <p className="text-lg text-gray-400 leading-relaxed">
+            Write in clean blocks. Link concepts. Keep everything searchable.
+          </p>
+          <div className="p-5 rounded-xl bg-gradient-to-br from-purple-500/10 to-blue-500/5 border border-white/10 relative overflow-hidden group">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-purple-400 mb-2">AI layer</p>
+            <p className="text-sm font-medium text-white/90">
+              Auto-summaries, concept linking, and gap detection grounded in your notes.
+            </p>
+          </div>
+          <Link to="/landing" className="inline-flex items-center gap-2 text-sm font-bold text-purple-400 hover:text-purple-300 transition-colors uppercase tracking-widest">
+            View full features <span className="text-lg">→</span>
+          </Link>
+        </div>
+
+        {/* Mockup Preview */}
+        <div className="relative bg-[#0d0d0d] border border-white/5 rounded-xl overflow-hidden p-6 space-y-6">
+           <div className="space-y-3">
+              <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                <div className="h-full w-2/3 bg-gradient-to-r from-purple-500 to-blue-500" />
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="h-6 rounded bg-white/5 border border-white/5" />
+                <div className="h-6 rounded bg-white/5 border border-white/5" />
+                <div className="h-6 rounded bg-white/5 border border-white/5" />
+              </div>
+            </div>
+            <div className="h-24 rounded-lg bg-white/[0.02] border border-white/5 p-4">
+               <div className="w-3 h-3 rounded-full bg-purple-500/20 mb-2" />
+               <div className="h-2 w-full bg-white/5 rounded mb-2" />
+               <div className="h-2 w-3/4 bg-white/5 rounded" />
+            </div>
+        </div>
+      </section>
+
       {/* Stats Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard title="Tasks Due" value={stats.tasksDue} icon="✅" color="border-orange-500" />

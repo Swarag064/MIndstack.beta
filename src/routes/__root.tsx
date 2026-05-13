@@ -21,6 +21,7 @@ function Sidebar() {
   const [isOpen, setIsOpen] = React.useState(false)
   const navItems = [
     { to: '/', label: 'Home', icon: <Home size={18} />, color: 'border-blue-500' },
+    { to: '/landing', label: 'Landing (New UI)', icon: <Sparkles size={18} />, color: 'border-purple-400' },
     { to: '/chat', label: 'AI Assistant', icon: <Sparkles size={18} />, color: 'border-purple-600' },
     { to: '/notebook', label: 'NotebookLM', icon: <BookOpen size={18} />, color: 'border-pink-500' },
     { to: '/tasks', label: 'Tasks', icon: <CheckSquare size={18} />, color: 'border-orange-500' },
